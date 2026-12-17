@@ -1,0 +1,16 @@
+# SideDim: every public page may be crawled, by search engines and by AI assistants.
+#
+# Two kinds of AI crawler, controlled separately:
+#   Search (decides whether an assistant can find and link to this site):
+#     OAI-SearchBot (ChatGPT search), Claude-SearchBot, PerplexityBot, Bingbot, Googlebot
+#   Training (decides whether pages may be used to train models):
+#     GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended
+# To opt out of training only, add for example:
+#   User-agent: GPTBot
+#   Disallow: /
+# That does not remove the site from ChatGPT search.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sidedim.com/sitemap.xml

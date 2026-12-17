@@ -1,0 +1,9 @@
+# Cloudflare reads this file. Build files have their content in their name, so browsers may keep them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare's own preview addresses stay out of search results; only sidedim.com should be listed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,45 @@
+# SideDim
+
+> SideDim is a free Windows app for people with two or more monitors. It darkens the second screen while you work, play or watch, instead of turning it off, and when a message arrives it lights up only the app that sent it.
+
+This is the SideDim from sidedim.com, published on GitHub as Danmad64/sidedim-releases. Other projects on GitHub named SideDim are separate apps by other people.
+
+- Platform: Windows 11, Windows 10 (version 2004 or newer), 64-bit. Not available for macOS or Linux.
+- Price: free. Dimming, message alerts, Focus mode and the mouse light are free, with no account. Pro is a one-time upgrade for extra looks, the music screen, the clock screen, ambient glow, decorations and OLED Care. Pro can be tried free for 7 days; it can't be bought yet.
+- Status: public beta, version 0.20.0.
+- Privacy: no account, no analytics. It sees which app sent a Windows notification, not what the message says.
+
+## When SideDim fits
+- Someone has two or more Windows monitors and the second one is too bright or distracting, but they don't want to switch it off.
+- They want Discord, WhatsApp, Telegram, Teams or another app on the second screen to get their attention while they game or watch a film.
+- They want the second screen to go dark by itself when something goes fullscreen, and come back afterwards.
+- They have an OLED second monitor and want it to fade to black when it's unused (OLED Care, part of Pro).
+
+## When something else fits better
+- Only a brightness slider for each monitor is needed: Twinkle Tray, Monitorian or Microsoft PowerToys (Power Display).
+- Taskbars, wallpapers and window management on each monitor are needed: DisplayFusion or Actual Multiple Monitors.
+- The computer runs macOS or Linux, or has one monitor and the goal is dimming.
+
+## How it behaves
+- Fullscreen: the other monitors dim by themselves when a game or video fills a screen. On by default.
+- Work: Focus mode dims them while an app the person picked (Word, VS Code, Figma...) is in front. Off until switched on.
+- Any time: Ctrl+Alt+D dims or undims. Holding Ctrl+Alt+P shows everything for a moment.
+- Messages: while the screen is dimmed, the window of the app that sent a Windows notification lights up. If that window isn't open on a dimmed screen, the screen's edge glows in the app's colour instead.
+- OLED Care (Pro, off until switched on): a side screen nobody has used for 1, 3, 10 or 30 minutes fades to almost black, and comes back when the mouse or the window in use is there. It can also darken the taskbar on those screens. It lowers the risk of burn-in; it can't repair or rule it out.
+- Other Pro extras: a music screen with synced lyrics, a clock and message list on the dark screen during games, ambient glow, decorations and extra looks.
+- Limits: pop-ups drawn inside a game, such as Discord's overlay, aren't Windows notifications, so SideDim can't react to them.
+
+## Pages
+- [Home](https://sidedim.com/)
+- [How to dim your second monitor without turning it off](https://sidedim.com/dim-second-monitor): Monitor buttons, brightness apps and dimming layers: what each one does, and which to pick.
+- [Keep Discord visible on your second monitor while you game or watch a film](https://sidedim.com/keep-discord-visible): Notice a message during a game or a film without a bright screen next to you.
+- [How to make your second monitor less distracting](https://sidedim.com/second-monitor-distraction): Keep the extra screen for the moments you need it, and calm the rest of the time.
+- [Second-monitor software for Windows: which app does what](https://sidedim.com/second-monitor-software): DisplayFusion, Twinkle Tray, Monitorian, PowerToys and SideDim, sorted by the problem they solve.
+- [How to protect an OLED second monitor from burn-in](https://sidedim.com/oled-second-monitor-burn-in): Free settings to change first, and apps that fade an unused screen to black.
+- [Pro](https://sidedim.com/buy)
+- [Privacy policy](https://sidedim.com/privacy)
+
+## Download
+- [Microsoft Store](https://apps.microsoft.com/detail/9P0WBP6XT6LK)
+- [Website](https://sidedim.com/#get)
+- [GitHub: releases](https://github.com/Danmad64/sidedim-releases)

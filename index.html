@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideDim · Dim your second monitor without turning it off</title>
+  <meta name="description" content="A free Windows app that darkens your second monitor while you work, play or watch. When a message arrives, only the app that sent it lights up.">
+  <link rel="canonical" href="https://sidedim.com/">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#10131a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <!-- Link preview card (when the link is sent in a chat or posted) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SideDim">
+  <meta property="og:title" content="SideDim · Your second screen, without the distraction">
+  <meta property="og:description" content="Dims your second monitor without turning it off, and lights up only the app that messages you.">
+  <meta property="og:url" content="https://sidedim.com/">
+  <meta property="og:image" content="https://sidedim.com/og-image.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SideDim: a monitor with its right half dimmed. Your second screen, without the distraction.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SideDim · Your second screen, without the distraction">
+  <meta name="twitter:description" content="Dims your second monitor without turning it off, and lights up only the app that messages you.">
+  <meta name="twitter:image" content="https://sidedim.com/og-image.png?v=3">
+  <meta name="twitter:image:alt" content="SideDim: a monitor with its right half dimmed. Your second screen, without the distraction.">
+  <link rel="stylesheet" href="styles.css?v=57">
+  
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sidedim.com/#org","name":"SideDim","url":"https://sidedim.com/","logo":"https://sidedim.com/apple-touch-icon.png","email":"sidedim00@gmail.com","sameAs":["https://apps.microsoft.com/detail/9P0WBP6XT6LK","https://github.com/Danmad64/sidedim-releases"]},{"@type":"WebSite","@id":"https://sidedim.com/#website","url":"https://sidedim.com/","name":"SideDim","publisher":{"@id":"https://sidedim.com/#org"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://sidedim.com/#app","name":"SideDim","url":"https://sidedim.com/","image":"https://sidedim.com/og-image.png","description":"SideDim is a free Windows app for people with two or more monitors. It darkens the second screen while you work, play or watch, instead of turning it off, and when a message arrives it lights up only the app that sent it.","disambiguatingDescription":"This is the SideDim from sidedim.com, published on GitHub as Danmad64/sidedim-releases. Other projects on GitHub named SideDim are separate apps by other people.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Second-monitor dimming and notification software","operatingSystem":"Windows 11, Windows 10 (version 2004 or newer), 64-bit","softwareVersion":"0.20.0","softwareRequirements":"Two or more monitors for dimming. With one monitor, only message alerts and decorations work.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","url":"https://sidedim.com/#get"},"isAccessibleForFree":true,"downloadUrl":"https://sidedim.com/#get","sameAs":["https://apps.microsoft.com/detail/9P0WBP6XT6LK","https://github.com/Danmad64/sidedim-releases"],"publisher":{"@id":"https://sidedim.com/#org"},"featureList":["Dims the other monitors by itself when a game or video goes fullscreen","Focus mode: dims them while a work app you picked is in front","Shortcut to dim or undim at any time (Ctrl+Alt+D)","Lights up only the window of the app that sent a notification","A light that follows the mouse on a dimmed screen","Darkness per monitor, per game and per video player, from 5 to 95%","Keeps chosen apps bright on a dimmed screen","Hidden from screenshots, recordings and screen sharing","OLED Care (Pro): side screens nobody uses fade to almost black after 1, 3, 10 or 30 minutes, to lower the risk of burn-in","Music screen with synced lyrics (Pro)","Second-screen clock and messages during games (Pro)"]}]}</script>
+<style>html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-behavior:allow-discrete;transition-property:overflow;transition-duration:1ms}
+</style></head>
+<body>
+
+
+  <canvas class="stars-bg" id="starsBg" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="SideDim home">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#6f95ff"></stop><stop offset="1" stop-color="#9db8ff"></stop></linearGradient></defs><rect x="2" y="6" width="28" height="18" rx="4" fill="url(#lg)"></rect><rect x="16" y="8" width="12" height="14" rx="2" fill="#07070c" opacity=".8"></rect><rect x="12" y="26" width="8" height="2" rx="1" fill="#9db8ff"></rect></svg>
+  SideDim <span class="beta-tag" title="SideDim is new and still being built">BETA</span>
+</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#guides">Guides</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#get">Get SideDim</a>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 class="fade-up">
+            <span class="line">Your second screen,</span>
+            <span class="line grad-text">without the distraction.</span>
+          </h1>
+          <p class="lead fade-up" style="animation-delay:.6s">SideDim is a small Windows app that darkens your second monitor while you work, play or watch, instead of turning it off. When a message arrives, <b class="hl">only the app that sent it lights up</b>.</p>
+          <div class="hero-cta fade-up" style="animation-delay:.8s">
+            <a class="btn" href="#get">Download free for Windows <span class="dl-ico" aria-hidden="true">↓</span></a>
+          </div>
+          <p class="trial-note fade-up" style="animation-delay:.85s">Dimming and message alerts are free. No account, no tracking.</p>
+          <p class="beta-note fade-up" style="animation-delay:.9s">SideDim is brand new and still being built, so you might run into a bug now and then. <a href="feedback">Tell us</a> and we'll fix it fast.</p>
+        </div>
+
+        <div class="fade-up" style="animation-delay:.4s">
+          <div class="desk" id="heroDesk">
+            <div class="monitor left">
+              <div class="mlabel">Main screen</div>
+              <div class="screen">
+                <div class="wall"></div>
+                <div class="win browser"><div class="bar"></div><div class="row hero"></div><div class="row"></div><div class="row w60"></div></div>
+                <div class="taskbar"></div>
+                <div class="game"><canvas id="heroGame" width="520" height="300"></canvas><div class="focus-chip" id="heroChip"><i></i>Focus mode</div></div>
+              </div>
+            </div>
+            <div class="monitor right">
+              <div class="mlabel">Side screen</div>
+              <div class="screen" id="heroSide" style="--app:#7b83eb">
+                <div class="wall"></div>
+                <div class="win browser"><div class="bar"></div><div class="row hero"></div><div class="row"></div><div class="row w60"></div></div>
+                <div class="win chat"><div class="bar"></div>
+                  <div class="msg"><i class="av"></i><i class="tx"></i></div>
+                  <div class="msg"><i class="av b"></i><i class="tx"></i></div>
+                  <div class="msg new"><i class="av c"></i><i class="tx" style="background:#9aa0ff"></i></div>
+                </div>
+                <div class="taskbar"></div>
+                <div class="dimmer"></div>
+                <div class="ambient on-left"></div>
+                <div class="toast">Sam: got a minute for the deck?</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-caption">
+            <div class="steps-pill" id="heroSteps">
+              <span data-s="0">Your desk</span><span data-s="1">You start working</span><span data-s="2">The other screen dims</span><span data-s="3">Only Teams lights up</span><span data-s="4">Evening: a film, with ambient glow (Pro)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="works-with">Works with Discord, WhatsApp, Telegram, Microsoft Teams, Slack, Outlook, your browser and any app that shows Windows notifications.</p>
+
+    <!-- ================= PROBLEMS ================= -->
+    <section id="problems">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Sound familiar?</span>
+          <h2>You want it there.<br>Just not in your face.</h2>
+          <p class="lead">The second monitor is a good home for Discord, WhatsApp or a browser tab. It's also a bright rectangle at the edge of your eye, all evening, whether you need it or not.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal" style="--d:.0s"><h3>It's always bright, worst of all at night</h3><p class="fix"><b>With SideDim</b> it fades to the darkness you choose, up to 95%.</p></article>
+          <article class="card reveal" style="--d:.08s"><h3>Turn it off and you miss people</h3><p class="fix"><b>With SideDim</b> it stays on, and the app that messaged you lights up.</p></article>
+          <article class="card reveal" style="--d:.16s"><h3>Switching it off and on is a chore</h3><p class="fix"><b>With SideDim</b> it dims by itself when you go fullscreen. The rest of the time it's one shortcut.</p></article>
+          <article class="card reveal" style="--d:.24s"><h3>Now and then you do need it</h3><p class="fix"><b>With SideDim</b> you point your mouse at the dark screen and a light follows it.</p></article>
+        </div>
+
+        <div class="compare reveal" id="compare" style="--pos:50%" role="slider" aria-label="Before and after SideDim" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <div class="side before"><div class="scr g"></div><div class="scr s"></div></div>
+          <div class="side after"><div class="scr g"></div><div class="scr s"></div></div>
+          <span class="tag l">Without SideDim</span><span class="tag r">With SideDim</span>
+          <div class="handle"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section id="how">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>It steps back. It speaks up when someone writes.</h2>
+        </div>
+        <ol class="how-steps">
+          <li><h3>Your second screen goes dark</h3><p>Not off. Your windows stay where you left them, under a dark layer.</p></li>
+          <li><h3>Someone writes to you</h3><p>That app's window lights up for a moment, with a frame in its own colour. Everything around it stays dark.</p></li>
+          <li><h3>You look, or you don't</h3><p>Move your mouse over and a light shows what's there. Or stay where you are, and it fades back.</p></li>
+        </ol>
+        <div class="table-wrap">
+          <table class="plain">
+            <caption>When it dims</caption>
+            <thead><tr><th scope="col">What you're doing</th><th scope="col">What SideDim does</th><th scope="col">Setup</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A game, a film or a video in fullscreen</th><td data-th="What SideDim does">Dims the other screens by itself, and brings them back when you leave fullscreen</td><td data-th="Setup">None, it's on from the start</td></tr>
+              <tr><th scope="row">Working in Word, VS Code, Figma…</th><td data-th="What SideDim does">Dims the other screens while a work app you picked is in front</td><td data-th="Setup">Switch on Focus mode and pick your apps</td></tr>
+              <tr><th scope="row">Anything else</th><td data-th="What SideDim does">Dims them now, until you switch it off again</td><td data-th="Setup">Ctrl+Alt+D, or <i>Dim now</i> in the tray menu</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES: one group per mode. Quiet and Notice are the product; the rest are extras. ================= -->
+    <section id="features">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Try it here first.</h2>
+          <p class="lead">Every demo on this page is live: click, hover, press keys. Quiet and Notice are what SideDim is for, and they're free. The rest is there if you want more from the screen.</p>
+          <nav class="fcat-nav" aria-label="Feature groups">
+            <a href="#quiet">Quiet</a><a href="#notice">Notice</a><a href="#alive">Alive</a><a href="#away">Away</a><a href="#yours">Yours</a><a href="#care">Care</a>
+          </nav>
+        </div>
+
+        <div class="fcat" id="quiet">
+          <header class="fcat-head reveal"><h2>Quiet</h2><p>The second screen goes dark, and stays usable.</p><span class="tier">Free</span></header>
+
+          <div class="feature" id="cinema">
+            <div class="f-text reveal">
+              <span class="eyebrow">Films, videos and games</span>
+              <h3 class="f-title">Go fullscreen, and the other screens go dark.</h3>
+              <p>Start a game, or put YouTube or Netflix on fullscreen, and the other screens fade dark. Leave fullscreen and they come back. There is no switch to remember.</p>
+              <ul>
+                <li>From 5 to 95% dark, set per monitor, per game or per video player</li>
+                <li>Can turn down the real backlight too, on monitors that allow it</li>
+                <li>The screen stays on, so your windows stay where they are</li>
+              </ul>
+            </div>
+            <div class="cinema-demo">
+            <div class="stage cstage reveal" id="cStage">
+              <div class="c-col"><div class="c-film"><canvas id="cCanvas" width="480" height="300"></canvas></div><span class="c-cap">Main screen: your film</span></div>
+              <div class="c-col">
+                <div class="c-side"><i class="w a"></i><i class="w b"></i><i class="tb"></i><div class="dim"></div><div class="glow"></div><span class="state">Dimmed by SideDim</span></div>
+                <span class="c-cap">Side screen</span>
+              </div>
+              <div class="stage-ui">
+                <button class="pill on" type="button" id="cFull" aria-pressed="true" style="--pc:#6f95ff">Leave fullscreen</button>
+                <button class="pill on" type="button" id="cGlow" aria-pressed="true" style="--pc:#6f95ff">Ambient glow (Pro)</button>
+              </div>
+            </div>
+            <div class="darkness-row"><div class="dark-slider">
+  <label for="darkRange">Darkness of the side screen</label>
+  <div class="dark-slider-row">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <input id="darkRange" type="range" min="5" max="95" value="95" style="--v:100%">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+  </div>
+  <output for="darkRange" id="darkOut">95% dark</output>
+</div>
+<script type="module">var e=document.querySelector(`#darkRange`),t=document.querySelector(`#darkOut`);e.addEventListener(`input`,()=>{let n=e.valueAsNumber;e.style.setProperty(`--v`,`${(n-5)/90*100}%`),e.setAttribute(`aria-valuetext`,`${n}% dark`),t.textContent=`${n}% dark`,window.dispatchEvent(new CustomEvent(`sd:darkness`,{detail:n}))});</script></div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">Flashlight</span>
+              <h3 class="f-title">Your mouse is a flashlight.</h3>
+              <p>Need something on the dark screen? Move your mouse there and a soft light follows it, so you can find the window, read a line and go back.</p>
+              <ul>
+                <li>Focus and Classic lights are free</li>
+                <li>Make it bigger or smaller</li>
+                <li>Every bundle has its own light (Pro)</li>
+              </ul>
+            </div>
+            <div class="reveal">
+              <div class="stage lstage" id="lStage">
+                <canvas id="lCanvas"></canvas>
+                <div class="dark"></div><div class="ring"></div>
+                <span class="hint">Move your mouse here</span>
+              </div>
+              <div class="d-pills" id="lPills" role="group" aria-label="Pick a flashlight"><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i></div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">Shortcuts</span>
+              <h3 class="f-title">Or dim it yourself, any time.</h3>
+              <p>For everything that isn't fullscreen. Dim the other screens when you sit down to work, and bring them back when you're done.</p>
+              <ul>
+                <li><b class="hl">Ctrl+Alt+D</b>: dim or undim now</li>
+                <li><b class="hl">Hold Ctrl+Alt+P</b>: see everything for a moment</li>
+                <li>Both can be changed, and both work mid-game</li>
+              </ul>
+            </div>
+            <div class="stage kstage reveal" id="kStage" tabindex="0" aria-label="Shortcut demo: press Ctrl+Alt+D or hold Ctrl+Alt+P">
+              <div class="keys"><span class="key" data-k="Control">Ctrl</span><span class="plus">+</span><span class="key" data-k="Alt">Alt</span><span class="plus">+</span><span class="key" data-k="d">D</span></div>
+              <div class="mini"><div class="dimmer" style="opacity:.85"></div></div>
+              <div class="status" id="kStatus">Try it: press <b>Ctrl+Alt+D</b>, hold <b>Ctrl+Alt+P</b>, or click the keys</div>
+            </div>
+          </div>
+
+          <div class="minis">
+            <div class="mini-f reveal"><h3>Focus mode for work</h3><p>Pick the apps you work in. While one of them is in front, the other screens are dark, even when nothing is fullscreen.</p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>Keep one app bright</h3><p>Your Discord chat, OBS or Spotify stays fully visible while everything around it is dark.</p></div>
+            <div class="mini-f reveal" style="--d:.1s"><h3>Darkness per monitor</h3><p>The chat screen a little brighter, the far one nearly black.</p></div>
+            <div class="mini-f reveal" style="--d:.15s"><h3>Stays dark when you click over</h3><p>Answer a message on the other screen and it stays dimmed while the game or film is still open in fullscreen.</p></div>
+          </div>
+        </div>
+
+        <div class="fcat" id="notice">
+          <header class="fcat-head reveal"><h2>Notice</h2><p>You see that someone wrote, without the glare.</p><span class="tier">Free</span></header>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">When someone writes</span>
+              <h3 class="f-title">A message arrives. Only that app lights up.</h3>
+              <p>The rest of the screen stays dark, and a few seconds later the window fades back too. You see who it is without a bright screen next to you, and decide if it can wait.</p>
+              <ul>
+                <li><b class="hl">Spotlight</b>: just that window comes out of the dark. If it isn't open there, the edge glows instead</li>
+                <li><b class="hl">Glow</b>: the screen edge breathes in the app's colour</li>
+                <li><b class="hl">Brighten</b>: the whole screen lights up</li>
+                <li>Each app can have its own effect and colour, or none</li>
+              </ul>
+            </div>
+            <div class="reveal">
+            <div class="stage nstage" id="nStage" style="--app:#7b83eb" data-look="soft">
+              <div class="desk2 screen" style="border-radius:0">
+                <div class="wall"></div>
+                <div class="win browser"><div class="bar"></div><div class="row hero"></div><div class="row"></div><div class="row w60"></div></div>
+                <div class="win chat"><div class="bar"></div>
+                  <div class="msg"><i class="av"></i><i class="tx"></i></div>
+                  <div class="msg"><i class="av b"></i><i class="tx"></i></div>
+                  <div class="msg new"><i class="av c"></i><i class="tx" style="background:var(--app)"></i></div>
+                  <i class="wave" aria-hidden="true"></i><i class="shine" aria-hidden="true"></i>
+                </div>
+                <div class="taskbar"></div>
+                <div class="dimmer"></div>
+                <div class="edge"></div>
+                <i class="nframe" aria-hidden="true"><i class="halo"></i><i class="ln a"></i><i class="ln b"></i><i class="bl a"></i><i class="bl b"></i><i class="bl d"></i><i class="bl c"></i><i class="bl e"></i><i class="bl f"></i><i class="pt p1"></i><i class="pt p2"></i><i class="pt p3"></i><i class="tint"></i></i>
+                <div class="toast" id="nToast">New message</div>
+              </div>
+              <div class="stage-ui">
+                <button class="pill on" data-effect="spot" style="--pc:#6f95ff">Spotlight</button>
+                <button class="pill" data-effect="glow" style="--pc:#6f95ff">Glow</button>
+                <button class="pill" data-effect="bright" style="--pc:#6f95ff">Brighten</button>
+              </div>
+              <div class="stage-ui top">
+                <button class="pill on" data-app="#7b83eb" data-name="Teams" style="--pc:#6264a7">Teams</button>
+                <button class="pill" data-app="#2f8fe8" data-name="Outlook" style="--pc:#0f6cbd">Outlook</button>
+                <button class="pill" data-app="#25d366" data-name="WhatsApp" style="--pc:#1fa855">WhatsApp</button>
+                <button class="pill" data-app="#5865f2" data-name="Discord" style="--pc:#5865f2">Discord</button>
+              </div>
+            </div>
+            <div class="d-pills n-looks" id="nLooks" role="group" aria-label="How the message lights up">
+              <span class="n-looks-label">Look</span>
+              <button class="pill on" type="button" data-look="soft" style="--pc:#6f95ff">Soft Glow</button>
+              <button class="pill" type="button" data-look="sakura" style="--pc:#e87aa8">Sakura Dreams</button>
+              <button class="pill" type="button" data-look="aurora" style="--pc:#6f95ff">Aurora Glow</button>
+              <button class="pill" type="button" data-look="neon" style="--pc:#6f95ff">Neon</button>
+            </div>
+            </div>
+          </div>
+
+          <div class="minis">
+            <div class="mini-f reveal"><h3>Never reads your messages</h3><p>Windows tells SideDim that a notification arrived and from which app. The app's name is all it uses.</p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>Hidden window? It comes forward</h3><p>If the chat is behind other windows on that screen, it moves to the front without taking your keyboard.</p></div>
+            <div class="mini-f reveal" style="--d:.1s"><h3>Quiet during calls</h3><p>While Teams, Zoom, Webex or Slack uses your microphone, nothing lights up.</p></div>
+            <div class="mini-f reveal" style="--d:.15s"><h3>See what it noticed</h3><p>A short list shows the last notifications and what SideDim did with each.</p></div>
+          </div>
+        </div>
+
+        <div class="extras-head center reveal">
+          <h2>And if you want more from that screen</h2>
+          <p class="lead">Most of what follows is Pro. You can try all of it free for 7 days, and none of it is needed for the part above.</p>
+        </div>
+
+        <div class="fcat" id="alive">
+          <header class="fcat-head reveal"><h2>Alive</h2><p>Something calm on the dark screen: lyrics, a clock, the light of your film.</p><span class="tier">Pro</span></header>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">Lyrics on your side screen</span>
+              <h3 class="f-title">Karaoke for your second screen.</h3>
+              <p>The cover, synced lyrics and a moving background in your style.</p>
+              <ul>
+                <li>Spotify, Apple Music, YouTube Music and more</li>
+                <li>No account to link</li>
+                <li>Videos are skipped, songs only</li>
+              </ul>
+            </div>
+            <div class="stage mstage reveal">
+              <div class="m-screen" id="mScreen" aria-hidden="true">
+                <div class="m-bg"></div>
+                <canvas id="mCanvas"></canvas>
+                <div class="m-cover"><div class="m-sun"></div></div>
+                <div class="m-meta"><b>Afterglow</b><span>SideDim</span><i class="m-bar"><i></i></i></div>
+                <div class="m-lines">
+                  <p>Turn it up and let the room go still</p>
+                  <p>Side by side the screens begin to glow</p>
+                  <p>I can feel the bass inside the walls</p>
+                  <p>Afterglow, afterglow</p>
+                  <p>Stay a little longer in the light</p>
+                </div>
+              </div>
+              <div class="d-pills" id="mPills" role="group" aria-label="Pick a music screen theme"><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i></div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">Ambient glow</span>
+              <h3 class="f-title">The film spills into the room.</h3>
+              <p>The dark screen's edge glows in the colours of your film, video or game, like bias lighting behind a TV.</p>
+              <ul>
+                <li>Subtle, Normal or Vivid</li>
+                <li>Off by itself when you leave the game</li>
+              </ul>
+            </div>
+            <div class="stage astage reveal" id="aStage">
+              <div class="a-mon"><div class="a-game"><canvas id="aCanvas" width="400" height="300"></canvas></div><span class="a-cap" id="aCap">Your film</span></div>
+              <div class="a-mon"><div class="a-side">
+                <div class="a-desk" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="bar"></i></div>
+                <div class="a-dim" aria-hidden="true"></div>
+                <div class="glow" id="aGlow"></div>
+              </div><span class="a-cap">Your side screen, dimmed</span></div>
+              <div class="stage-ui" style="justify-content:center">
+                <button class="pill on" type="button" data-ascene="film" aria-pressed="true" style="--pc:#6f95ff">Film</button>
+                <button class="pill" type="button" data-ascene="video" aria-pressed="false" style="--pc:#6f95ff">Video</button>
+                <button class="pill" type="button" data-ascene="game" aria-pressed="false" style="--pc:#6f95ff">Game</button>
+                <span class="a-sep" aria-hidden="true"></span>
+                <button class="pill on" id="aToggle" type="button" aria-pressed="true" style="--pc:#6f95ff">Ambient glow: on</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="minis">
+            <div class="mini-f reveal"><h3>A clock for the dark screen</h3><p>While you play: the time, what's playing and which apps messaged you.</p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>No music account to link</h3><p>The music screen reads what's playing from Windows itself, so there's nothing to sign in to.</p></div>
+          </div>
+        </div>
+
+        <div class="fcat" id="away">
+          <header class="fcat-head reveal"><h2>Away</h2><p>For the screen you haven't touched in a while.</p><span class="tier">Pro</span></header>
+          <div class="minis">
+            <div class="mini-f reveal"><h3>Rain, leaves or snow</h3><p>Leave a screen alone and a scene fills it. You choose how long it waits.</p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>Your mouse is the umbrella</h3><p>Come back, and the scene clears in a circle around your mouse.</p></div>
+          </div>
+        </div>
+
+        <div class="fcat" id="yours">
+          <header class="fcat-head reveal"><h2>Yours</h2><p>Frames, lights and decorations, if you like your desk to have a look.</p><span class="tier">Free basics, more with Pro</span></header>
+
+          <div class="feature">
+            <div class="f-text reveal">
+              <span class="eyebrow">Screen decorations</span>
+              <h3 class="f-title">Your second screen, dressed up.</h3>
+              <p>A frame around the edge, with rain, snow, leaves or petals drifting down. While the screen is dimmed, or all the time.</p>
+              <ul>
+                <li>Pick the screens, the wind and the speed</li>
+                <li>Click-through: never in your way</li>
+              </ul>
+            </div>
+            <div class="stage dstage reveal" aria-hidden="true">
+              <div class="d-screen" id="dScreen">
+                <canvas id="dCanvas"></canvas>
+                <div class="note">your side screen</div>
+              </div>
+              <div class="d-pills" id="dPills" role="group" aria-label="Pick a bundle"><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i><i class="skel skel-pill" aria-hidden="true"></i></div>
+            </div>
+          </div>
+
+          <div class="minis">
+            <div class="mini-f reveal"><h3>Frames, particles and lights</h3><p>How a message lights up. A few are free, the rest come with Pro.</p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>Bundles <a class="mini-link" href="#shop">See them all ↓</a></h3><p>One choice sets the frame, particles, mouse light and clock together.</p></div>
+          </div>
+        </div>
+
+        <div class="fcat" id="care">
+          <header class="fcat-head reveal"><h2>Care</h2><p>For your monitor, your stream and your game.</p></header>
+          <div class="minis">
+            <div class="mini-f reveal"><h3>OLED Care (Pro)</h3><p>Side screens you haven't used for a few minutes fade to almost black, to lower the risk of burn-in. <a href="oled-second-monitor-burn-in">How it works</a></p></div>
+            <div class="mini-f reveal" style="--d:.05s"><h3>Invisible to streams</h3><p>OBS, Discord screen share and screenshots show your normal, undimmed screen.</p></div>
+            <div class="mini-f reveal" style="--d:.1s"><h3>Can start with Windows</h3><p>Then it sits in the tray and needs no attention.</p></div>
+            <div class="mini-f reveal" style="--d:.15s"><h3>Keep the mouse in the game</h3><p>An optional lock stops the mouse from sliding onto the other screen mid-match.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOOKS ================= -->
+    <section id="shop">
+      <div class="wrap">
+        <div class="center reveal">
+          <span class="eyebrow">Looks</span>
+          <h2>Calm by default. <span class="grad-text">Yours if you like.</span></h2>
+          <p class="lead">SideDim starts with a soft glow in the colour of the app that messaged you. A bundle changes the frame, particles and mouse light together. Try any of them on your own screens for free.</p>
+        </div>
+
+        <div class="promo">
+          <div class="reveal"><span class="eyebrow" style="color:#9be7ff">Limited · Winter Wonderland</span><div class="count" id="winterCount">-</div><p style="margin:0">left this season. An icy frame, soft snowfall across your screen and a snow-globe light. Back next winter.</p></div>
+          <div class="reveal" style="--d:.1s"><span class="eyebrow" style="color:var(--amber)">Free bundle of the month</span><div class="count">Free to keep</div><p style="margin:0">Every month one bundle is free for everyone. Claim it in the app and it's yours for good.</p></div>
+        </div>
+
+        <div class="bundles" id="bundles"><div class="skel-card" aria-hidden="true"><i class="skel skel-art"></i><i class="skel skel-line"></i><i class="skel skel-line short"></i></div><div class="skel-card" aria-hidden="true"><i class="skel skel-art"></i><i class="skel skel-line"></i><i class="skel skel-line short"></i></div><div class="skel-card" aria-hidden="true"><i class="skel skel-art"></i><i class="skel skel-line"></i><i class="skel skel-line short"></i></div><div class="skel-card" aria-hidden="true"><i class="skel skel-art"></i><i class="skel skel-line"></i><i class="skel skel-line short"></i></div></div>
+        <p class="fine center">Previews are drawn live in your browser. In the app they run on your GPU and are hidden from screen capture.</p>
+      </div>
+    </section>
+
+    <!-- ================= FIT ================= -->
+    <section id="fit">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Is it for you?</span>
+          <h2>When SideDim fits, and when it doesn't.</h2>
+        </div>
+        <div class="fit">
+          <div>
+            <h3>SideDim fits if</h3>
+            <ul>
+              <li>you have two or more monitors on a Windows PC, and the extra one is too bright or too busy</li>
+              <li>you want Discord, WhatsApp or Teams within sight while you play, watch or work</li>
+              <li>you'd like it to happen by itself, without reaching for a monitor button</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Something else fits better if</h3>
+            <ul>
+              <li>you only want a brightness slider per monitor: look at Twinkle Tray, Monitorian or PowerToys</li>
+              <li>you want taskbars, wallpapers and window rules on every monitor: look at DisplayFusion</li>
+              <li>you use a Mac or Linux. SideDim is Windows only</li>
+              <li>you have one monitor. There, SideDim only does glowing alerts and decorations</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fit-more"><a href="second-monitor-software">Compare second-monitor software for Windows</a></p>
+      </div>
+    </section>
+
+    <!-- ================= TRUST ================= -->
+    <section id="trust">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Light and private</span>
+          <h2>Minds its own business.</h2>
+          <p class="lead">No account, no ads, no tracking. It goes online to check for updates and, if you use the music screen, to find lyrics and album covers. You can switch both off.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Nothing is collected.</b> Your settings live in one file on your PC.</li>
+          <li><b>Nothing is injected into games.</b> No keyboard hooks, no reading game memory.</li>
+          <li><b>It can't leave you in the dark.</b> Close SideDim and the dark layer is gone.</li>
+          <li><b>Your main screen is left alone.</b> The monitor showing your game or film is never dimmed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <div class="wrap center">
+        <div class="reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2>The useful part is free. <span class="grad-text">Pro is for the extras.</span></h2>
+          <p class="lead">One payment, no subscription. Pro isn't on sale yet, but you can try it free for 7 days.</p>
+        </div>
+        <div class="prices" style="text-align:left">
+          <div class="price reveal">
+            <h3>Free</h3><div class="amt">€0</div>
+            <ul>
+              <li>Dims by itself in fullscreen games, films and videos</li>
+              <li>Focus mode for your work apps</li>
+              <li>Shortcuts to dim, undim and peek</li>
+              <li>Message alerts: Spotlight, Glow and Brighten</li>
+              <li>The light that follows your mouse (Classic and Focus)</li>
+              <li>Darkness per monitor and per game</li>
+              <li>Keep chosen apps bright</li>
+              <li>Quiet during calls</li>
+              <li>Hidden from streams and screenshots</li>
+              <li>A few frames and particles, with your own colours and sizes</li>
+              <li>The free bundle of the month, yours to keep</li>
+            </ul>
+            <a class="btn ghost" href="#get" style="width:100%;justify-content:center">Get it free</a>
+          </div>
+          <div class="price pro flow reveal" style="--d:.1s">
+            <h3>Pro <span class="chip" style="margin-left:8px;color:var(--amber)">Launch price</span></h3><div class="amt">€4.99</div>
+            <ul>
+              <li>Everything in Free</li>
+              <li>Every bundle, frame, particle pack and mouse light</li>
+              <li>Music screen with synced lyrics</li>
+              <li>Ambient glow</li>
+              <li>The clock screen</li>
+              <li>OLED Care: unused screens fade to almost black</li>
+              <li>Rain, snow or leaves on your side screens</li>
+              <li>Seasonal bundles, and new looks as they come out</li>
+              <li><b class="hl">Try all of it free for 7 days</b>. No card, nothing to cancel</li>
+            </ul>
+            <a class="btn" href="buy" style="width:100%;justify-content:center">About Pro <span class="soon">checkout soon</span></a>
+            <p style="font-size:.85rem;color:var(--dim);margin:10px 0 0;text-align:center">One payment · 14-day refund, no questions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GUIDES ================= -->
+    <section id="guides">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Guides</span>
+          <h2>Living with two monitors.</h2>
+          <p class="lead">Practical answers, including the ones that don't need SideDim.</p>
+        </div>
+        <ul class="guide-list">
+          <li><a href="dim-second-monitor">How to dim your second monitor without turning it off</a><p>Monitor buttons, brightness apps and dimming layers: what each one does, and which to pick.</p></li><li><a href="keep-discord-visible">Keep Discord visible on your second monitor while you game or watch a film</a><p>Notice a message during a game or a film without a bright screen next to you.</p></li><li><a href="second-monitor-distraction">How to make your second monitor less distracting</a><p>Keep the extra screen for the moments you need it, and calm the rest of the time.</p></li><li><a href="second-monitor-software">Second-monitor software for Windows: which app does what</a><p>DisplayFusion, Twinkle Tray, Monitorian, PowerToys and SideDim, sorted by the problem they solve.</p></li><li><a href="oled-second-monitor-burn-in">How to protect an OLED second monitor from burn-in</a><p>Free settings to change first, and apps that fade an unused screen to black.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="center reveal"><span class="eyebrow">FAQ</span><h2>Good questions.</h2></div>
+        <div class="faq reveal">
+          <details><summary>Can I dim my second monitor without turning it off?</summary><p>Yes, that's what SideDim does. It puts a dark, see-through layer over the second monitor, so the screen stays on and your windows stay where they are. You choose how dark, from 5 to 95%. There are other ways too: <a href="dim-second-monitor">this guide compares them</a>.</p></details>
+          <details><summary>Does it dim while I work, or only in fullscreen?</summary><p>Both, but fullscreen is the part that's on from the start. For work, switch on Focus mode and pick your apps: the other screens are dark while one of those apps is in front. Or press Ctrl+Alt+D whenever you like.</p></details>
+          <details><summary>Does it work with Discord, WhatsApp, Teams…?</summary><p>Yes. SideDim reacts to normal Windows notifications, so any app that shows them works: Discord, WhatsApp, Telegram, Teams, Slack, Outlook and more. If an app's notifications are turned off in Windows, SideDim can't see them either. Pop-ups drawn inside a game, like Discord's overlay, aren't Windows notifications, so those don't count.</p></details>
+          <details><summary>What if the app isn't open on the second screen?</summary><p>Then there's no window to light up, so the edge of the dark screen glows in that app's colour instead. Minimised and closed-to-tray apps work that way too. Alerts show while your screens are dimmed. There's an option to show them when nothing is dimmed as well.</p></details>
+          <details><summary>Does it lower the monitor's real brightness?</summary><p>By default it darkens with a layer, which works on every monitor. If your monitor supports DDC/CI, SideDim can also turn down the real backlight while it's dimmed, and puts it back afterwards.</p></details>
+          <details><summary>Does it help against OLED burn-in?</summary><p>It can lower the risk. OLED Care, part of Pro, fades a side screen to almost black when you haven't used it for 1, 3, 10 or 30 minutes, and can darken its taskbar too. The screen comes back when you move the mouse onto it. It can't repair burn-in or rule it out. <a href="oled-second-monitor-burn-in">More about OLED second monitors</a>.</p></details>
+          <details><summary>Is this the SideDim on GitHub?</summary><p>Other people have made apps called SideDim too, and some are on GitHub. Ours is the one from sidedim.com and the Microsoft Store. Our GitHub page is <a href="https://github.com/Danmad64/sidedim-releases" rel="noopener">Danmad64/sidedim-releases</a>. The others have different makers, features and downloads.</p></details>
+          <details><summary>Is it safe with anti-cheat games?</summary><p>SideDim never touches the game. It doesn't inject code, hook the keyboard or read game memory. It places normal see-through windows on your <i>other</i> monitors and uses the standard Windows shortcut system. We can't speak for every anti-cheat maker's rules.</p></details>
+          <details><summary>Will it slow down my game?</summary><p>The dimming itself is a still layer on another monitor, so it has very little to do. Moving extras, like scenes and the music screen, do use some graphics power. If a game is tight on performance, leave those off.</p></details>
+          <details><summary>Does the dimming show up when I stream or record?</summary><p>Not by default. SideDim hides its layers from screen capture, so OBS, Game Bar and Discord screen share show your screens normally. You can turn this off if you <i>want</i> the dimming in your video.</p></details>
+          <details><summary>Can I use it on a work PC?</summary><p>Usually, yes. It needs no account and collects nothing. If you can't install programs, the portable version runs without installing. Check your company's rules on software first.</p></details>
+          <details><summary>What data do you collect?</summary><p>None: no account, no analytics, no telemetry. SideDim goes online for updates and, if you use the music screen, to look up lyrics and album covers by song name and artist. You can switch both off. See the <a href="privacy">privacy page</a>.</p></details>
+          <details><summary>Do I have to connect my Spotify for the music screen?</summary><p>No. SideDim reads what's playing from Windows' own media controls, the same ones your keyboard's play and pause keys use. It works with Spotify, Apple Music, YouTube Music and most players. Normal videos are skipped, so watching one won't take over your screen.</p></details>
+          <details><summary>Which Windows versions?</summary><p>SideDim is made and tested on Windows 11. Windows 10 (version 2004 or newer) should work too, but we haven't been able to test it fully, so if something looks off there, please <a href="feedback">tell us</a>. There's no Mac or Linux version.</p></details>
+          <details><summary>Microsoft Store or website download?</summary><p>It's the same app. The Store version reacts to messages instantly and is updated by the Store. The website version checks for messages about once a second, updates itself, and also comes as a portable ZIP.</p></details>
+          <details><summary>How do I buy Pro?</summary><p>You can't yet, in either version. It will be one payment, with no subscription. Until then you can try all of Pro free for 7 days: start it in the app, no card needed. See the <a href="buy">Pro page</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="final" id="get">
+      <div class="wrap reveal">
+        <span class="eyebrow">Free for Windows 11 and 10 · Beta</span>
+        <h2>There when you need it.<br><span class="grad-text">Out of your way when you don't.</span></h2>
+        <p class="lead" style="margin:0 auto 30px">Install it, start a game or a film in fullscreen, and look at your other screen.</p>
+        <div class="get-options">
+          <a class="btn" href="https://apps.microsoft.com/detail/9P0WBP6XT6LK" target="_blank" rel="noopener">Get it from Microsoft Store <span class="soon">Free</span></a>
+          <a class="btn ghost" href="https://github.com/Danmad64/sidedim-releases/releases/download/v0.20.0/SideDimApp-win-Setup.exe">Download the installer <span class="dl-ico" aria-hidden="true">↓</span> <span class="soon">83 MB</span></a>
+        </div>
+        <p class="get-notes">
+          The Store isn’t open in every country. If the page says “not found”, use the installer.<br>
+          Can’t install programs on this PC? Get the <a href="https://github.com/Danmad64/sidedim-releases/releases/download/v0.20.0/SideDimApp-win-Portable.zip">portable version</a>, unzip it and run it.<br>
+          The installer and the portable version update themselves to the newest version. Because SideDim is new, Windows may say “Windows protected your PC” when you open them. To continue, click <b>More info → Run anyway</b>. The Store version doesn't have that step.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+  <div class="wrap foot-guides">
+    <nav aria-label="Guides"><a href="dim-second-monitor">Dim a second monitor</a><a href="keep-discord-visible">Keep Discord visible</a><a href="second-monitor-distraction">Less distraction at work</a><a href="second-monitor-software">Second-monitor software</a><a href="oled-second-monitor-burn-in">OLED burn-in</a></nav>
+  </div>
+  <div class="wrap">
+    <span>© 2026 SideDim. Made for people with too many monitors.</span>
+    <span>No cookies · No tracking <span class="legal-links"><a href="mailto:sidedim00@gmail.com">sidedim00@gmail.com</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="refund">Refunds</a></span></span>
+  </div>
+</footer>
+
+  <script src="app.js?v=43"></script>
+  <script src="cinema.js?v=32"></script>
+  <script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.ByO5SqUL.js"></script>
+
+</body>
+</html>

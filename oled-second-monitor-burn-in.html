@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to protect an OLED second monitor from burn-in · SideDim</title>
+  <meta name="description" content="How to lower the risk of burn-in on an OLED second monitor in Windows: the monitor's own care settings, a hidden taskbar, and apps that fade an unused screen to black.">
+  <link rel="canonical" href="https://sidedim.com/oled-second-monitor-burn-in">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#10131a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5f8" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <!-- Link preview card (when the link is sent in a chat or posted) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SideDim">
+  <meta property="og:title" content="How to protect an OLED second monitor from burn-in">
+  <meta property="og:description" content="How to lower the risk of burn-in on an OLED second monitor in Windows: the monitor's own care settings, a hidden taskbar, and apps that fade an unused screen to black.">
+  <meta property="og:url" content="https://sidedim.com/oled-second-monitor-burn-in">
+  <meta property="og:image" content="https://sidedim.com/og-image.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SideDim: a monitor with its right half dimmed. Your second screen, without the distraction.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to protect an OLED second monitor from burn-in">
+  <meta name="twitter:description" content="How to lower the risk of burn-in on an OLED second monitor in Windows: the monitor's own care settings, a hidden taskbar, and apps that fade an unused screen to black.">
+  <meta name="twitter:image" content="https://sidedim.com/og-image.png?v=3">
+  <meta name="twitter:image:alt" content="SideDim: a monitor with its right half dimmed. Your second screen, without the distraction.">
+  <link rel="stylesheet" href="styles.css?v=57">
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sidedim.com/#org","name":"SideDim","url":"https://sidedim.com/","logo":"https://sidedim.com/apple-touch-icon.png","email":"sidedim00@gmail.com","sameAs":["https://apps.microsoft.com/detail/9P0WBP6XT6LK","https://github.com/Danmad64/sidedim-releases"]},{"@type":"Article","@id":"https://sidedim.com/oled-second-monitor-burn-in#article","headline":"How to protect an OLED second monitor from burn-in","description":"How to lower the risk of burn-in on an OLED second monitor in Windows: the monitor's own care settings, a hidden taskbar, and apps that fade an unused screen to black.","url":"https://sidedim.com/oled-second-monitor-burn-in","mainEntityOfPage":"https://sidedim.com/oled-second-monitor-burn-in","image":"https://sidedim.com/og-image.png","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","author":{"@id":"https://sidedim.com/#org"},"publisher":{"@id":"https://sidedim.com/#org"},"mentions":{"@type":"SoftwareApplication","@id":"https://sidedim.com/#app","name":"SideDim","url":"https://sidedim.com/","operatingSystem":"Windows 11, Windows 10 (version 2004 or newer), 64-bit","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SideDim","item":"https://sidedim.com/"},{"@type":"ListItem","position":2,"name":"How to protect an OLED second monitor from burn-in","item":"https://sidedim.com/oled-second-monitor-burn-in"}]}]}</script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="./" aria-label="SideDim home">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#6f95ff"></stop><stop offset="1" stop-color="#9db8ff"></stop></linearGradient></defs><rect x="2" y="6" width="28" height="18" rx="4" fill="url(#lg)"></rect><rect x="16" y="8" width="12" height="14" rx="2" fill="#07070c" opacity=".8"></rect><rect x="12" y="26" width="8" height="2" rx="1" fill="#9db8ff"></rect></svg>
+  SideDim <span class="beta-tag" title="SideDim is new and still being built">BETA</span>
+</a>
+    <nav class="nav-links" aria-label="Main"><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#pricing">Pricing</a><a href="./#guides">Guides</a></nav>
+    <a class="btn small" href="./#get">Get SideDim</a>
+  </header>
+  <main class="guide wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">SideDim</a> <span aria-hidden="true">/</span> <a href="./#guides">Guides</a></nav>
+    <article>
+      <h1>How to protect an OLED second monitor from burn-in</h1>
+      <p class="guide-by">Written by the maker of SideDim, one of the apps mentioned here. Updated <time datetime="2026-12-17">17 December 2026</time>.</p>
+      
+  <p class="answer"><b>Short answer:</b> keep the monitor's own care features on, hide the taskbar on that screen, and don't leave the same bright picture on it for hours. If you forget, an app can fade the screen to black when nobody is using it: <a href="https://github.com/Quorthon13/OLED-Sleeper" rel="noopener">OLED Sleeper</a> is free, and <a href="./">SideDim</a> does it with <b>OLED Care</b>, part of SideDim Pro. All of this lowers the risk. Nothing removes it completely.</p>
+
+  <h2>Why the second monitor is the one to watch</h2>
+  <p>Burn-in is when a picture that never changes leaves a permanent mark on the screen. <a href="https://www.samsung.com/us/support/troubleshoot/TSG10003240/" rel="noopener">Samsung's support page</a> names channel logos, scoreboards and parts of games as common causes.</p>
+  <p>A second monitor collects pictures like that. A chat list, a music player or an empty desktop can sit there for hours while you look at the other screen. The taskbar is there all day.</p>
+
+  <h2>Start with the free things</h2>
+  <ol>
+    <li><b>Leave the monitor's protection on.</b> Many OLED monitors have settings for this. <a href="https://rog.asus.com/articles/gaming-monitors/how-to-use-asus-oled-care-to-protect-your-rog-oled-monitor" rel="noopener">ASUS's menu</a>, for example, can lower the brightness when nothing moves, and around logos and the taskbar. When the monitor asks to run its cleaning cycle, let it.</li>
+    <li><b>Hide the taskbar.</b> In Windows 11: Settings → Personalisation → Taskbar → Taskbar behaviours → <i>Automatically hide the taskbar</i>. Or switch off <i>Show my taskbar on all displays</i>.</li>
+    <li><b>Use a dark or black wallpaper,</b> and few desktop icons on that screen.</li>
+    <li><b>Turn the brightness down</b> for work. You rarely need full brightness for a chat window.</li>
+    <li><b>Let Windows switch the screens off</b> when you walk away: Settings → System → Power. This turns off all your screens together, so it doesn't help while you're busy on the main one.</li>
+  </ol>
+
+  <h2>Fade the unused screen to black</h2>
+  <p>On an OLED, every pixel makes its own light. A black pixel is off, so a black screen gives its pixels a rest. That's why apps for this job wait until a screen is unused and then cover it in black.</p>
+  <ul>
+    <li><b>OLED Sleeper</b> is free and open source. It blacks out or dims the monitors you pick after a time you set. It has no message alerts, but if burn-in is your only worry, start there.</li>
+    <li><b>SideDim</b> is for when you also want the second screen dark during games, films or work, and want to see who messaged you.</li>
+  </ul>
+
+  <h2 id="oled-care">What OLED Care in SideDim does</h2>
+  <ul>
+    <li>A side screen you haven't used for 1, 3, 10 or 30 minutes slowly fades to almost black.</li>
+    <li>It comes back as soon as you move the mouse onto it or use a window there.</li>
+    <li>It can also darken the taskbar on those screens, since the taskbar never moves.</li>
+    <li>It shows how long your side screens have been kept dark.</li>
+  </ul>
+  <p>OLED Care is off until you switch it on, under <i>Tools</i> in SideDim's settings. It's part of Pro, which you can try free for 7 days. Pro isn't on sale yet.</p>
+  <p>The free version helps a little too. While you play or watch in fullscreen, the other screens are darkened, and on an OLED a darker picture means less light from each pixel.</p>
+
+  <h3>What it can't do</h3>
+  <ul>
+    <li>It can't repair burn-in that's already there, or promise you'll never get it.</li>
+    <li>It guards your side screens. It doesn't protect the main screen you're working on.</li>
+    <li>"Used" means the mouse is on that screen, or the window you're working in is. If you only watch a video there while you work on the other screen, it can fade as well. Pick a longer time, or switch OLED Care off for that.</li>
+    <li>It doesn't replace the monitor's own cleaning cycle.</li>
+  </ul>
+  <div class="guide-cta">
+  <p><b>SideDim</b> is free for Windows 11 and 10. Dimming and message alerts need no account and no payment.</p>
+  <p class="guide-cta-links"><a class="btn" href="./#get">Download free</a><a class="btn ghost" href="https://apps.microsoft.com/detail/9P0WBP6XT6LK" rel="noopener">Microsoft Store</a></p>
+</div>
+
+  <h2>Do you need this on an LCD?</h2>
+  <p>No. An ordinary LCD or LED monitor doesn't burn in the way an OLED does, so you can leave OLED Care off. A dark second screen can still be nicer at night. <a href="dim-second-monitor">This guide</a> covers the ways to dim one.</p>
+
+    </article>
+    <aside class="guide-more" aria-labelledby="more-guides">
+      <h2 id="more-guides">More guides</h2>
+      <ul><li><a href="dim-second-monitor">How to dim your second monitor without turning it off</a><p>Monitor buttons, brightness apps and dimming layers: what each one does, and which to pick.</p></li><li><a href="keep-discord-visible">Keep Discord visible on your second monitor while you game or watch a film</a><p>Notice a message during a game or a film without a bright screen next to you.</p></li><li><a href="second-monitor-distraction">How to make your second monitor less distracting</a><p>Keep the extra screen for the moments you need it, and calm the rest of the time.</p></li><li><a href="second-monitor-software">Second-monitor software for Windows: which app does what</a><p>DisplayFusion, Twinkle Tray, Monitorian, PowerToys and SideDim, sorted by the problem they solve.</p></li></ul>
+    </aside>
+  </main>
+  <footer>
+  <div class="wrap foot-guides">
+    <nav aria-label="Guides"><a href="dim-second-monitor">Dim a second monitor</a><a href="keep-discord-visible">Keep Discord visible</a><a href="second-monitor-distraction">Less distraction at work</a><a href="second-monitor-software">Second-monitor software</a><a href="oled-second-monitor-burn-in">OLED burn-in</a></nav>
+  </div>
+  <div class="wrap">
+    <span>© 2026 SideDim. Made for people with too many monitors.</span>
+    <span>No cookies · No tracking <span class="legal-links"><a href="mailto:sidedim00@gmail.com">sidedim00@gmail.com</a><a href="feedback">Feedback</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="refund">Refunds</a></span></span>
+  </div>
+</footer>
+
+</body>
+</html>
